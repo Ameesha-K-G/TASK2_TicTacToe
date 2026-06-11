@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibrant Tic Tac Toe</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="animated-bg"></div>
+
+    <div class="game-container" id="setup-screen">
+        <h1>Tic Tac Toe</h1>
+        <p class="subtitle">Enter player names to begin</p>
+        
+        <div class="input-group">
+            <label for="player1">🚀 Player X Name</label>
+            <input type="text" id="player1" value="Player X" maxlength="12">
+        </div>
+        
+        <div class="input-group">
+            <label for="player2">⚡ Player O Name</label>
+            <input type="text" id="player2" value="Player O" maxlength="12">
+        </div>
+
+        <button id="startBtn" class="action-btn start-btn">Start Now ✨</button>
+    </div>
+
+    <div class="game-container hidden" id="game-screen">
+        <h1 class="compact-title">Tic Tac Toe</h1>
+        
+        <div class="game-controls">
+            <div class="status" id="status">Ready?</div>
+            <button id="resetBtn" class="action-btn reset-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                Restart
+            </button>
+        </div>
+
+        <div class="board" id="board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay">
+        <div class="overlay-content">
+            <h2 id="overlay-text">Winner!</h2>
+            <button id="overlayResetBtn" class="action-btn large-btn">Play Again 🔄</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

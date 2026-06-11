@@ -1,0 +1,293 @@
+:root {
+    --bg-dark: #090514;
+    --panel-bg: rgba(15, 10, 32, 0.75);
+    --panel-border: rgba(255, 255, 255, 0.12);
+    
+    /* Ultra-Vibrant Cyber Palette */
+    --x-color: #00f2fe;
+    --x-glow: #00f2fe66;
+    --o-color: #ff007f;
+    --o-glow: #ff007f66;
+    --btn-gradient: linear-gradient(135deg, #7000ff, #ff007f);
+    --text-white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* CHANGE THIS LINE to your body font */
+    font-family: 'Fredoka', system-ui, sans-serif; 
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* 4. Vibrant Moving Background Animation */
+/* 1. Update the background to your local JPG */
+.animated-bg {
+    position: fixed;
+    top: -50px;
+    left: -50px;
+    width: 110%;
+    height: 110%;
+    z-index: 0;
+    
+    /* Point this directly to your saved file name */
+    background-image: url('background.jpg'); 
+    background-repeat: repeat;
+    background-size: 500px; /* Adjust this to make the doodles bigger or smaller */
+    opacity: 0.45; /* Keeps the doodles visible but soft enough so the game stands out */
+    filter: saturate(1.5);
+    animation: backgroundWobble 25s ease infinite alternate;
+}
+
+/* 2. Check your game container to ensure high contrast over the white background */
+.game-container {
+    background: rgba(12, 8, 28, 0.9); /* Deep dark background so neon elements look brilliant */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 35px;
+    border-radius: 28px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    z-index: 10;
+    transition: all 0.4s ease;
+}
+
+/* Glassmorphic Panel Layouts */
+.game-container {
+    background: var(--panel-bg);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--panel-border);
+    padding: 35px;
+    border-radius: 28px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(112, 0, 255, 0.15);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    z-index: 10;
+    transition: all 0.4s ease;
+}
+
+.hidden {
+    display: none !important;
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+h1 {
+    /* CHANGE OR ADD THIS LINE */
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 2.8rem; /* slightly adjusted size for cartoon fonts */
+    font-weight: normal; /* Luckiest Guy is already bold */
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    background: linear-gradient(to right, #fff 40%, var(--x-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.overlay-content h2 {
+    /* CHANGE OR ADD THIS LINE */
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 25px;
+}
+
+.cell {
+    /* CHANGE OR ADD THIS LINE */
+    font-family: 'Luckiest Guy', cursive;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.compact-title { font-size: 2rem; margin-bottom: 16px; }
+.subtitle { color: #a78bfa; margin-bottom: 25px; font-weight: 500; }
+
+/* 3. Name Input Tabs/Fields Styling */
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.input-group input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.09);
+    border-color: #7000ff;
+    box-shadow: 0 0 15px rgba(112, 0, 255, 0.4);
+}
+
+/* 2. Vibrant Interactive Buttons */
+.action-btn {
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.start-btn {
+    width: 100%;
+    background: var(--btn-gradient);
+    padding: 16px;
+    font-size: 1.1rem;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(255, 0, 127, 0.3);
+    margin-top: 10px;
+}
+
+.start-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(255, 0, 127, 0.5), 0 0 20px rgba(112, 0, 255, 0.4);
+}
+
+.reset-btn {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.reset-btn:hover {
+    background: #fff;
+    color: var(--bg-dark);
+    transform: translateY(-1px);
+}
+
+/* Status Interface Row */
+.game-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.status { font-size: 1.1rem; font-weight: 700; }
+.x-turn { color: var(--x-color); text-shadow: 0 0 10px var(--x-glow); }
+.o-turn { color: var(--o-color); text-shadow: 0 0 10px var(--o-glow); }
+
+/* The Game Grid Layout */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 12px;
+    aspect-ratio: 1 / 1;
+}
+
+.cell {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.2rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.cell:hover:empty {
+    background: rgba(255, 255, 255, 0.08);
+    transform: scale(1.03);
+}
+
+/* Vibrant Placement Animations */
+.cell.x {
+    color: var(--x-color);
+    text-shadow: 0 0 20px var(--x-glow);
+    animation: elasticScale 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) Chunky;
+}
+
+.cell.o {
+    color: var(--o-color);
+    text-shadow: 0 0 20px var(--o-glow);
+    animation: elasticScale 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) Chunky;
+}
+
+@keyframes elasticScale {
+    0% { transform: scale(0.3); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* End Game Visual Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(9, 5, 20, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 100;
+}
+
+.overlay.active { opacity: 1; pointer-events: auto; }
+
+.overlay-content h2 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+.large-btn {
+    background: var(--btn-gradient);
+    padding: 14px 32px;
+    font-size: 1.1rem;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(255, 0, 127, 0.4);
+}
